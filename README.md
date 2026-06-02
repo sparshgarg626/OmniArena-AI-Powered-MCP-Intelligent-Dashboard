@@ -22,7 +22,7 @@ This project was developed as an **MCA Major Project** to demonstrate the practi
 
 ---
 
-# ✨ Features
+# Features
 
 ## 📊 KPI Dashboard
 
@@ -336,10 +336,10 @@ http://localhost:8501
 | Report Generation   | ✅ Implemented     |
 | SQLite Logging      | ✅ Implemented     |
 | GitHub Repository   | ✅ Implemented     |
-| Real-Time Streaming | ❌ Not Implemented |
-| Kafka Integration   | ❌ Not Implemented |
-| LSTM/GRU Models     | ❌ Not Implemented |
-| Cloud Deployment    | ❌ Not Implemented |
+| Real-Time Streaming | ..Future Scope |
+| Kafka Integration   | ..Future Scope |
+| LSTM/GRU Models     | ..Future Scope |
+| Cloud Deployment    | ..Future Scope |
 
 ---
 
@@ -362,7 +362,7 @@ http://localhost:8501
 
 **Sparsh Garg**
 
-Master of Computer Applications (MCA)
+Bachelor of Computer Applications (BCA) + Master of Computer Applications (MCA) 
 
 Major Project:
 
