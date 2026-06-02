@@ -1,16 +1,32 @@
 # OmniArena: AI-Powered MCP Intelligent Dashboard
 
-## Overview
+## Project Overview
 
-OmniArena is an AI-powered intelligent dashboard designed for real-time data analysis, anomaly detection, forecasting, and interactive visualization. The system integrates machine learning models with a user-friendly Streamlit interface to help users monitor datasets, identify unusual patterns, generate predictions, and download analytical reports.
+OmniArena is an AI-powered intelligent dashboard developed to analyze datasets, detect anomalies, forecast future trends, and generate interactive visual insights. The system combines Machine Learning, Data Analytics, Data Visualization, and Database Logging into a unified dashboard built using Streamlit.
 
-This project was developed as an MCA Major Project and demonstrates the practical application of Artificial Intelligence, Data Analytics, Machine Learning, and Dashboard Visualization.
+The project helps users monitor large datasets, identify abnormal patterns, predict future values, and generate downloadable analytical reports.
+
+This project was developed as an **MCA Major Project** to demonstrate the practical implementation of Artificial Intelligence and Predictive Analytics in intelligent monitoring systems.
 
 ---
 
-## Features
+# Objectives
 
-### KPI Dashboard
+* Analyze large datasets efficiently
+* Generate real-time dashboard insights
+* Detect anomalies using Machine Learning
+* Forecast future trends and values
+* Visualize data through interactive charts
+* Store analysis history using SQLite
+* Generate downloadable analytical reports
+
+---
+
+# ✨ Features
+
+## 📊 KPI Dashboard
+
+The dashboard automatically generates key performance indicators including:
 
 * Total Records
 * Mean Value
@@ -18,54 +34,148 @@ This project was developed as an MCA Major Project and demonstrates the practica
 * Minimum Value
 * Standard Deviation
 
-### Data Visualization
+---
 
-* Interactive Trend Charts
-* Correlation Heatmaps
-* Statistical Analysis
+## 📈 Data Visualization
+
+Interactive visualizations help users understand dataset behavior:
+
 * Dataset Preview
-
-### AI-Based Anomaly Detection
-
-* Isolation Forest Algorithm
-* Automatic anomaly identification
-* Anomaly scoring and reporting
-
-### Forecasting Module
-
-* Linear Regression based prediction
-* Next 30 future value forecasts
-* Forecast trend visualization
-
-### Database Logging
-
-* SQLite integration
-* Stores dataset analysis history
-* Maintains anomaly detection logs
-
-### Report Generation
-
-* Downloadable CSV reports
-* Forecast results export
-* Analytical summaries
+* Statistical Summary
+* Trend Analysis
+* Correlation Heatmaps
+* Interactive Charts
 
 ---
 
-## Technology Stack
+## 🤖 AI-Based Anomaly Detection
 
-| Component            | Technology    |
-| -------------------- | ------------- |
-| Frontend             | Streamlit     |
-| Programming Language | Python        |
-| Data Processing      | Pandas, NumPy |
-| Visualization        | Plotly        |
-| Machine Learning     | Scikit-Learn  |
-| Database             | SQLite        |
-| Version Control      | Git & GitHub  |
+The anomaly detection module uses the Isolation Forest algorithm to identify unusual patterns within the dataset.
+
+### Implemented Features
+
+* Isolation Forest Model
+* Anomaly Score Calculation
+* Automatic Detection
+* Anomaly Summary
+* Downloadable Anomaly Report
 
 ---
 
-## Project Structure
+## 🔮 Forecasting Module
+
+The forecasting module predicts future values using Machine Learning.
+
+### Implemented Features
+
+* Linear Regression Forecasting
+* Next 30-Day Prediction
+* Forecast Visualization
+* Forecast Report Download
+
+---
+
+## 🗄️ Database Logging
+
+SQLite is used for maintaining project history.
+
+### Features
+
+* Dataset Logging
+* Anomaly Count Storage
+* Historical Analysis Records
+* Persistent Local Database
+
+---
+
+## 📄 Report Generation
+
+The dashboard supports downloadable reports.
+
+### Available Reports
+
+* Forecast Report (CSV)
+* Anomaly Report (CSV)
+* Dataset Analysis Summary
+
+---
+
+# 🛠️ Technology Stack
+
+| Component            | Technology         |
+| -------------------- | ------------------ |
+| Programming Language | Python             |
+| Frontend Dashboard   | Streamlit          |
+| Data Processing      | Pandas, NumPy      |
+| Machine Learning     | Scikit-Learn       |
+| Forecasting          | Linear Regression  |
+| Anomaly Detection    | Isolation Forest   |
+| Visualization        | Plotly, Matplotlib |
+| Database             | SQLite             |
+| Version Control      | Git & GitHub       |
+
+---
+
+# 🏗️ System Architecture
+
+```text
+User/Admin
+     │
+     ▼
+Dashboard Interface
+     │
+     ▼
+Dataset Loading
+     │
+     ▼
+Data Preprocessing
+     │
+     ▼
+Feature Engineering
+     │
+     ▼
+Analytics Layer
+ ┌──────────────┬───────────────┐
+ │              │               │
+ ▼              ▼               ▼
+KPIs      Correlation      Statistics
+ │
+ ▼
+Machine Learning Layer
+ ┌─────────────────────┬─────────────────────┐
+ │                     │
+ ▼                     ▼
+Anomaly Detection   Forecasting
+(Isolation Forest)  (Linear Regression)
+ │                     │
+ └──────────┬──────────┘
+            ▼
+      SQLite Logging
+            ▼
+      Report Generation
+            ▼
+      Dashboard Output
+```
+
+---
+
+# 🖼️ Methodology Diagram
+
+Add the file below inside:
+
+```text
+assets/methodology.png
+```
+
+Then display it:
+
+```markdown
+![Methodology](assets/methodology.png)
+```
+
+---
+
+# 📂 Project Structure
 
 ```text
 OmniArena/
@@ -81,6 +191,7 @@ OmniArena/
 │   ├── forecast.py
 │   ├── preprocess.py
 │   ├── model_anomaly.py
+│   ├── datasets.py
 │   └── utils.py
 │
 ├── data/
@@ -89,6 +200,13 @@ OmniArena/
 │
 ├── outputs/
 │
+├── assets/
+│   ├── dashboard_home.png
+│   ├── heatmap.png
+│   ├── anomaly_detection.png
+│   ├── forecasting.png
+│   └── methodology.png
+│
 ├── requirements.txt
 ├── README.md
 └── .gitignore
@@ -96,31 +214,39 @@ OmniArena/
 
 ---
 
-## Datasets Used
+# 📊 Datasets Used
 
-### Numenta Anomaly Benchmark (NAB)
+## 1. Numenta Anomaly Benchmark (NAB)
 
-* Time-series dataset
-* Used for anomaly detection
-* Suitable for monitoring and intelligent dashboards
+Purpose:
+
+* Time-Series Analysis
+* Anomaly Detection
+* Intelligent Monitoring
 
 Official Source:
+
 https://github.com/numenta/NAB
 
-### Open Power System Data (OPSD)
+---
 
-* Energy consumption dataset
-* Used for forecasting and analytics
-* Suitable for trend analysis
+## 2. Open Power System Data (OPSD)
+
+Purpose:
+
+* Forecasting
+* Trend Analysis
+* Dashboard Analytics
 
 Official Source:
+
 https://open-power-system-data.org/
 
 ---
 
-## Installation
+# ⚙️ Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/sparshgarg626/OmniArena-AI-Powered-MCP-Intelligent-Dashboard.git
@@ -128,27 +254,27 @@ git clone https://github.com/sparshgarg626/OmniArena-AI-Powered-MCP-Intelligent-
 cd OmniArena-AI-Powered-MCP-Intelligent-Dashboard
 ```
 
-### Create Virtual Environment
+## Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Environment
+## Activate Environment
 
-Mac/Linux:
+### Mac/Linux
 
 ```bash
 source venv/bin/activate
 ```
 
-Windows:
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Install Dependencies
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -156,13 +282,13 @@ pip install -r requirements.txt
 
 ---
 
-## Run the Dashboard
+# ▶️ Run Dashboard
 
 ```bash
 streamlit run app/dashboard.py
 ```
 
-The dashboard will open at:
+Dashboard URL:
 
 ```text
 http://localhost:8501
@@ -170,74 +296,74 @@ http://localhost:8501
 
 ---
 
-## Dashboard Modules
+# 📷 Dashboard Screenshots
 
-### Dataset Selection
+## Dashboard Overview
 
-Users can choose from available datasets using the sidebar.
+```markdown
+![Dashboard](assets/dashboard_home.png)
+```
 
-### KPI Analytics
+## Correlation Heatmap
 
-Displays important performance indicators of the selected dataset.
+```markdown
+![Heatmap](assets/heatmap.png)
+```
 
-### Statistical Summary
+## AI Anomaly Detection
 
-Provides descriptive statistical analysis.
+```markdown
+![Anomaly Detection](assets/anomaly_detection.png)
+```
 
-### Correlation Heatmap
+## Forecasting Module
 
-Shows relationships between numerical variables.
-
-### Anomaly Detection
-
-Uses Isolation Forest to detect unusual observations.
-
-### Forecasting
-
-Predicts future values and visualizes forecast trends.
-
-### Report Download
-
-Allows users to download generated forecast and analysis reports.
+```markdown
+![Forecasting](assets/forecasting.png)
+```
 
 ---
 
-## Future Enhancements
+# 📈 Current Project Status
 
-* LSTM-Based Forecasting
-* Prophet Forecasting Model
-* Real-Time Kafka Data Streaming
+| Module              | Status            |
+| ------------------- | ----------------- |
+| KPI Dashboard       | ✅ Implemented     |
+| Data Visualization  | ✅ Implemented     |
+| Correlation Heatmap | ✅ Implemented     |
+| Anomaly Detection   | ✅ Implemented     |
+| Forecasting         | ✅ Implemented     |
+| Report Generation   | ✅ Implemented     |
+| SQLite Logging      | ✅ Implemented     |
+| GitHub Repository   | ✅ Implemented     |
+| Real-Time Streaming | ❌ Not Implemented |
+| Kafka Integration   | ❌ Not Implemented |
+| LSTM/GRU Models     | ❌ Not Implemented |
+| Cloud Deployment    | ❌ Not Implemented |
+
+---
+
+# 🔮 Future Enhancements
+
+* Real-Time Data Streaming
+* Apache Kafka Integration
+* LSTM Forecasting
+* GRU Forecasting
+* Prophet Forecasting
+* DBSCAN Clustering
 * Cloud Deployment
-* Advanced AI Insights
 * Multi-User Authentication
-* Automated Alert System
+* Email Alert System
+* Advanced AI Insights
 
 ---
 
-## Screenshots
-
-Add screenshots of:
-
-1. Dashboard Home
-2. KPI Cards
-3. Correlation Heatmap
-4. Anomaly Detection
-5. Forecasting Module
-6. Download Report Feature
-
----
-
-## Author
+# 👨‍💻 Author
 
 **Sparsh Garg**
 
 Master of Computer Applications (MCA)
 
 Major Project:
+
 **OmniArena: AI-Powered MCP Intelligent Dashboard**
-
----
-
-## License
-
-This project is intended for academic and educational purposes.
