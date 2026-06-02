@@ -1,138 +1,243 @@
-# OmniArena: AI-Powered MCP Intelligent Dashboard — Reproducible Mini-Project
+# OmniArena: AI-Powered MCP Intelligent Dashboard
 
-This repository is a **small, reproducible** codebase that produces verifiable outputs (PNGs + markdown reports) supporting typical Weekly Progress Report (WPR) claims for the research topic:
+## Overview
 
-> **OmniArena: AI-Powered MCP Intelligent Dashboard**
+OmniArena is an AI-powered intelligent dashboard designed for real-time data analysis, anomaly detection, forecasting, and interactive visualization. The system integrates machine learning models with a user-friendly Streamlit interface to help users monitor datasets, identify unusual patterns, generate predictions, and download analytical reports.
 
-## What this project demonstrates (mapped to WPR)
-It generates real outputs showing:
-
-- **Dataset loading + inspection**
-  - schema (columns + dtypes), missing values, summary stats
-- **Preprocessing**
-  - null handling, type cleanup, time-based resampling/aggregation
-  - basic feature engineering (calendar features, lags, rolling stats)
-- **Baseline analytics for a dashboard**
-  - trends, KPI values (“cards”), distribution summaries, correlation/feature summary
-- **ML component for dashboard intelligence**
-  - **Anomaly detection using Isolation Forest** (baseline)
-
-These directly align with your WPR claims about dataset finalization/inspection, preprocessing understanding, and baseline dashboard-style analytics + an intelligence component. (See the final section: **How this evidence supports WPR claims**.)
+This project was developed as an MCA Major Project and demonstrates the practical application of Artificial Intelligence, Data Analytics, Machine Learning, and Dashboard Visualization.
 
 ---
 
-## Datasets used (public + credible)
+## Features
 
-### 1) Numenta Anomaly Benchmark (NAB)
-- **Official URL:** https://github.com/numenta/NAB
-- **DOI (paper):** https://doi.org/10.1016/j.neucom.2017.04.070
-- **Why it fits dashboards:** streaming/telemetry-style time series designed for anomaly detection evaluation.
+### KPI Dashboard
 
-### 2) Open Power System Data (OPSD)
-- **Official URL:** https://open-power-system-data.org/
-- **DOI (paper describing dataset):** https://doi.org/10.1016/j.apenergy.2018.11.097
-- **Why it fits dashboards:** operational KPIs (consumption + generation) that naturally support trend and monitoring dashboards.
+* Total Records
+* Mean Value
+* Maximum Value
+* Minimum Value
+* Standard Deviation
 
-> **Note:** Your WPR also mentions MIMIC-IV. This repo includes an *optional* placeholder entry for MIMIC-IV because the dataset requires PhysioNet credentialed access.
+### Data Visualization
+
+* Interactive Trend Charts
+* Correlation Heatmaps
+* Statistical Analysis
+* Dataset Preview
+
+### AI-Based Anomaly Detection
+
+* Isolation Forest Algorithm
+* Automatic anomaly identification
+* Anomaly scoring and reporting
+
+### Forecasting Module
+
+* Linear Regression based prediction
+* Next 30 future value forecasts
+* Forecast trend visualization
+
+### Database Logging
+
+* SQLite integration
+* Stores dataset analysis history
+* Maintains anomaly detection logs
+
+### Report Generation
+
+* Downloadable CSV reports
+* Forecast results export
+* Analytical summaries
 
 ---
 
-## Project structure
+## Technology Stack
 
+| Component            | Technology    |
+| -------------------- | ------------- |
+| Frontend             | Streamlit     |
+| Programming Language | Python        |
+| Data Processing      | Pandas, NumPy |
+| Visualization        | Plotly        |
+| Machine Learning     | Scikit-Learn  |
+| Database             | SQLite        |
+| Version Control      | Git & GitHub  |
+
+---
+
+## Project Structure
+
+```text
+OmniArena/
+│
+├── app/
+│   └── dashboard.py
+│
+├── src/
+│   ├── analytics.py
+│   ├── anomaly_dashboard.py
+│   ├── dashboard_utils.py
+│   ├── database.py
+│   ├── forecast.py
+│   ├── preprocess.py
+│   ├── model_anomaly.py
+│   └── utils.py
+│
+├── data/
+│   ├── nab/
+│   └── opsd/
+│
+├── outputs/
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
 ```
-omniarena_mini_project/
-  src/
-    download_data.py
-    datasets.py
-    preprocess.py
-    analytics.py
-    model_anomaly.py
-    viz.py
-    run_pipeline.py
-  data/
-    README.md
-  outputs/
-    (generated PNGs + markdown reports)
-  requirements.txt
-  README.md
-```
 
 ---
 
-## Environment setup
+## Datasets Used
 
-### Option A: Google Colab (recommended)
-In Colab:
+### Numenta Anomaly Benchmark (NAB)
+
+* Time-series dataset
+* Used for anomaly detection
+* Suitable for monitoring and intelligent dashboards
+
+Official Source:
+https://github.com/numenta/NAB
+
+### Open Power System Data (OPSD)
+
+* Energy consumption dataset
+* Used for forecasting and analytics
+* Suitable for trend analysis
+
+Official Source:
+https://open-power-system-data.org/
+
+---
+
+## Installation
+
+### Clone Repository
 
 ```bash
-!git clone <your_repo_or_local_upload>
-%cd omniarena_mini_project
-!pip install -r requirements.txt
-!python -m src.download_data
-!python -m src.run_pipeline --dataset all
+git clone https://github.com/sparshgarg626/OmniArena-AI-Powered-MCP-Intelligent-Dashboard.git
+
+cd OmniArena-AI-Powered-MCP-Intelligent-Dashboard
 ```
 
-### Option B: Local (Python 3.10+)
+### Create Virtual Environment
+
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Mac/Linux: source .venv/bin/activate
+python -m venv venv
+```
+
+### Activate Environment
+
+Mac/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
 pip install -r requirements.txt
-
-python -m src.download_data
-python -m src.run_pipeline --dataset all
 ```
 
 ---
 
-## How to run
+## Run the Dashboard
 
-### Run both datasets (if downloaded)
 ```bash
-python -m src.run_pipeline --dataset all
+streamlit run app/dashboard.py
 ```
 
-### Run a single dataset
-```bash
-python -m src.run_pipeline --dataset nab
-python -m src.run_pipeline --dataset opsd
+The dashboard will open at:
+
+```text
+http://localhost:8501
 ```
 
-### Fallback mode
-If you only downloaded one dataset, the pipeline will **skip** the missing one and still finish successfully.
+---
+
+## Dashboard Modules
+
+### Dataset Selection
+
+Users can choose from available datasets using the sidebar.
+
+### KPI Analytics
+
+Displays important performance indicators of the selected dataset.
+
+### Statistical Summary
+
+Provides descriptive statistical analysis.
+
+### Correlation Heatmap
+
+Shows relationships between numerical variables.
+
+### Anomaly Detection
+
+Uses Isolation Forest to detect unusual observations.
+
+### Forecasting
+
+Predicts future values and visualizes forecast trends.
+
+### Report Download
+
+Allows users to download generated forecast and analysis reports.
 
 ---
 
-## Outputs produced (verifiable)
+## Future Enhancements
 
-For each dataset processed, the pipeline writes:
-
-- `outputs/<dataset>_trend.png` — time-series trend
-- `outputs/<dataset>_distribution.png` — histogram distribution
-- `outputs/<dataset>_anomalies.png` — anomaly markers over trend
-- `outputs/<dataset>_correlation.png` — feature correlation heatmap
-- `outputs/<dataset>_dashboard_summary.png` — multi-panel dashboard-style image
-- `outputs/<dataset>_summary_report.md` — dataset inspection + preprocessing notes + KPIs + anomaly stats
-
-Additionally:
-- `outputs/summary_report.md` — combined summary across datasets
+* LSTM-Based Forecasting
+* Prophet Forecasting Model
+* Real-Time Kafka Data Streaming
+* Cloud Deployment
+* Advanced AI Insights
+* Multi-User Authentication
+* Automated Alert System
 
 ---
 
-## How this evidence supports WPR claims (bullet points)
+## Screenshots
 
-- **“Shortlisted/finalized datasets relevant to intelligent dashboards”**
-  - This repo is dataset-driven and uses **two public benchmark datasets** used in monitoring-style dashboards (NAB + OPSD).
-- **“Understood dataset structure + preprocessing approach”**
-  - `outputs/<dataset>_summary_report.md` includes schema, missing-value counts, and preprocessing notes (resampling + fill strategy + feature engineering).
-- **“Prepared baseline analytics and visualizations”**
-  - The generated PNGs show trends, distributions, KPI cards, and correlation summaries appropriate for a dashboard UI.
-- **“ML component suitable for dashboard intelligence”**
-  - The anomaly plot and report show a working **Isolation Forest** baseline with detected anomaly counts and parameters.
+Add screenshots of:
+
+1. Dashboard Home
+2. KPI Cards
+3. Correlation Heatmap
+4. Anomaly Detection
+5. Forecasting Module
+6. Download Report Feature
 
 ---
 
-## Reproducibility notes
+## Author
 
-- Runtime is intended to be < 5 minutes on a typical laptop / Colab CPU.
-- The project avoids downloading huge data by default; it uses small representative CSV samples.
+**Sparsh Garg**
+
+Master of Computer Applications (MCA)
+
+Major Project:
+**OmniArena: AI-Powered MCP Intelligent Dashboard**
+
+---
+
+## License
+
+This project is intended for academic and educational purposes.
